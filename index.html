@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Privacy Policy — Zingorama Trivia Quiz</title>
+    <title>Privacy Policy - Zingorama Trivia Quiz</title>
     <style>
       :root {
         --bg-deep: #061335;
@@ -131,88 +131,118 @@
       <h1>Privacy Policy</h1>
       <p class="meta">
         <strong>App:</strong> Zingorama Trivia Quiz (<code>com.zingorama.tv</code>) &bull;
-        <strong>Effective Date:</strong> December 4, 2026
+        <strong>Developer / Controller:</strong> Studio Douzain &bull;
+        <strong>Effective Date:</strong> December 16, 2026
       </p>
 
       <div class="summary-box">
         <strong>Short Summary for Families</strong>
         Zingorama Trivia Quiz is designed to be safe for kids, parents, and grandparents playing
-        together. We do <strong>not</strong> collect personal data, run ads, track you across apps,
-        or require an account.
+        together. Studio Douzain does <strong>not</strong> collect personal data, require accounts,
+        run ads, or track players across apps. Your game profiles, question history, scores, and
+        preferences stay on your own device, with built-in controls to selectively erase data or
+        manage question-history backups.
       </div>
 
-      <h2>1. Information We Do Not Collect</h2>
+      <h2>1. Information We Do Not Collect &amp; Telemetry Opt-Outs</h2>
       <p>
-        Zingorama Trivia Quiz operates completely offline after installation (aside from official app
-        store purchase checks). We do <strong>not</strong> collect, transmit, sell, or share:
+        Zingorama Trivia Quiz operates offline after installation (aside from official app store
+        billing and purchase restoration checks, and optional OS-managed backup of anonymous
+        question history where supported). Studio Douzain does <strong>not</strong> collect,
+        transmit, sell, or share:
       </p>
       <ul>
-        <li>Names, email addresses, phone numbers, or account logins</li>
+        <li>Player names, email addresses, phone numbers, postal addresses, or user account logins (other than direct support emails you choose to send to us)</li>
         <li>Device advertising IDs, precise or coarse location, contacts, or photos</li>
-        <li>Camera or microphone recordings</li>
-        <li>Behavioral analytics, crash-tracking profiles, or third-party telemetry</li>
+        <li>Camera or microphone recordings (none of these permissions are requested)</li>
+        <li>Third-party analytics, crash-tracking profiles, or behavioral tracking telemetry</li>
       </ul>
+      <p>
+        Store builds explicitly opt out of Android WebView usage and crash metrics reporting
+        (<code>android.webkit.WebView.MetricsOptOut = true</code>) and include no native TextToSpeech
+        engine (host voice audio is bundled offline inside the app). The base store manifest declares
+        no <code>INTERNET</code> permission: Google Play builds receive only the network permissions
+        merged by the Google Play Billing Library for store checkout and restores, while Amazon Fire TV
+        builds remove Play Billing and declare no network permissions at all.
+      </p>
 
       <h2>2. Local On-Device Storage Only</h2>
       <p>
-        To make living-room game nights work smoothly, the app stores only non-personal game state
-        locally on your own TV, tablet, or phone (via standard browser <code>localStorage</code>,
-        Android <code>SharedPreferences</code>, or Apple <code>UserDefaults</code>):
+        To make living-room game nights work smoothly without accounts, the app stores game state
+        only locally on your TV or device (via WebView <code>localStorage</code> and app-private
+        Android storage / <code>SharedPreferences</code>):
       </p>
       <ul>
-        <li>Custom player display nicknames you enter for a match (e.g., &ldquo;Mom&rdquo;, &ldquo;Player 1&rdquo;)</li>
-        <li>Solo personal-best score and which trivia question IDs have already been asked so questions don&rsquo;t repeat</li>
-        <li>Audio, screen-shake, and visual effects preferences</li>
-        <li>Locally cached product entitlement IDs so purchased packs stay unlocked offline</li>
+        <li><strong>Player names, chosen age groups &amp; lineups:</strong> custom player display names you enter, chosen age groups (<code>6-7</code> through <code>65+</code>), remembered avatar cards (up to 3 recent names per avatar), and your last solo or multiplayer lineups</li>
+        <li><strong>Question, puzzle &amp; tiebreaker history and cooldowns:</strong> asked question, puzzle, and tiebreaker IDs, integer ask counts, and recent cooldown buffers so questions do not repeat often and newly unlocked packs play first</li>
+        <li><strong>Personal bests, House Records &amp; match counters:</strong> Solo personal bests, Hot Seat House Records (score, date, holder name, accuracy, and best streak), completed demo match counts, and per-pack match counters</li>
+        <li><strong>Studio set, region &amp; preferences:</strong> selected studio set, region preference (<code>Auto</code>, <code>UK</code>, <code>US</code>, or <code>Global</code>), match setup options, Host Voice / Music / SFX channel settings, visual effects tier, <code>Simple</code> vibe, avatar look preferences, and local graphics/crash-recovery guard flags</li>
+        <li><strong>Local purchase / entitlement status:</strong> cached owned product IDs stored locally so purchased unlocks work offline in the living room while staying synced with your app store account</li>
+      </ul>
+
+      <h2>3. Manage Device Data, Selective Wipe &amp; Backups</h2>
+      <p>
+        You stay in control of all locally stored game data inside <strong>More Options &rarr;
+        PRIVACY &amp; DATA &rarr; MANAGE DATA</strong>:
+      </p>
+      <ul>
+        <li><strong>Selective wipe with a 5-second press-and-hold safety lock:</strong> erase any chosen combination of <em>Question History (+ OS Backup)</em>, <em>Best Scores &amp; Pack Runs</em>, <em>Player Names &amp; Ages</em>, or <em>Game &amp; Sound Settings</em>. Releasing before the 5-second hold completes cancels with nothing erased, and store purchases remain safe on your store account.</li>
+        <li><strong>OS-level Scoped Auto-Backup (where supported):</strong> on supported Google Play (Android TV / Google TV) and Amazon Appstore (Fire TV) devices, Android Auto-Backup and device transfer use a strict single-file allow-list covering only the app-private file <code>zingorama_question_history.json</code> (up to 512 KB of anonymous question, puzzle, and tiebreaker IDs, ask counts, and cooldown lists). Player names, best scores, settings, WebView <code>localStorage</code>, and <code>SharedPreferences</code> are all excluded from OS backup. You can switch <strong>OS AUTO-BACKUP</strong> off at any time in <strong>MANAGE DATA</strong>, which clears that backup file and stops mirroring.</li>
+        <li><strong>Optional manual local JSON transfer:</strong> under <strong>TRANSFER HISTORY (FILE)</strong>, you may optionally export or import your seen-question history and cooldowns as a local JSON file (<code>zingorama-history-backup.json</code>) on supported browsers and devices.</li>
       </ul>
       <p>
-        This local data never leaves your device unless you uninstall the app or clear app storage,
-        which permanently deletes it.
+        You can also remove all local data on your device at any time by uninstalling the app or
+        clearing app storage in your TV&rsquo;s system settings.
       </p>
 
-      <h2>3. Zero Advertising &amp; Zero Third-Party Tracking SDKs</h2>
+      <h2>4. Zero Advertising &amp; Zero Tracking SDKs</h2>
       <p>
         Zingorama Trivia Quiz contains <strong>no ads</strong> (no banner ads, no video ads, and no
-        rewarded ads) and includes <strong>no third-party advertising or analytics SDKs</strong>.
+        rewarded ads) and includes <strong>no third-party advertising, social, or analytics SDKs</strong>.
+        The in-app Privacy screen never opens an external browser on TV; it displays policy text and
+        a static offline QR image you can choose to scan on your own phone.
       </p>
 
-      <h2>4. In-App Purchases &amp; App Store Billing</h2>
+      <h2>5. In-App Purchases &amp; Store Billing / Diagnostics</h2>
       <p>
-        Optional one-time unlocks (such as the Full Show Unlock or themed trivia packs) are processed
-        exclusively by the official app store on your device:
+        Optional one-time unlocks (such as the Full Show Unlock and themed trivia packs) are
+        processed exclusively by the official app store for your device build:
       </p>
       <ul>
-        <li><strong>Google Play / Google TV</strong> (Google LLC)</li>
-        <li><strong>Amazon Appstore / Fire TV</strong> (Amazon.com Services LLC)</li>
-        <li><strong>Apple App Store / Apple TV</strong> (Apple Inc.)</li>
+        <li><strong>Google Play / Android TV / Google TV (Google LLC):</strong> uses the Google Play Billing Library to display local store prices, process one-time purchases, and restore purchases. Google Play may receive purchase and billing diagnostic information (such as purchase status and connection diagnostics) under Google&rsquo;s Privacy Policy.</li>
+        <li><strong>Amazon Appstore / Fire TV (Amazon.com Services LLC):</strong> the Fire TV build contains no Google Play or Google services and handles checkout and receipt restoration through the Amazon Appstore app on your device under Amazon&rsquo;s Privacy Notice.</li>
       </ul>
       <p>
         Zingorama never sees or stores your credit card, billing address, or store account
-        credentials. Store purchases are guarded by an in-app adult Parental Gate. For details on how
-        your store handles payment information, please review Google&rsquo;s, Amazon&rsquo;s, or
-        Apple&rsquo;s privacy policy.
+        credentials. Purchases are confirmed through your app store&rsquo;s own checkout dialog (and
+        can be protected using your store&rsquo;s purchase-authentication and parental controls), and
+        follow your store account across devices via <strong>Restore Purchases</strong> with no
+        Zingorama sign-in required.
       </p>
 
-      <h2>5. Families &amp; Children&rsquo;s Privacy</h2>
+      <h2>6. Families &amp; Children&rsquo;s Privacy</h2>
       <p>
-        Zingorama Trivia Quiz is built for all-ages family play and complies with COPPA, GDPR-K,
-        Google Play Families Policy, and Apple Kids Guidelines because we do not collect personal
-        information from children or adults, do not include social chat or user-generated sharing,
-        and do not serve third-party advertising.
+        Zingorama Trivia Quiz is built for all-ages family play (ages 6+) and is designed to comply
+        with COPPA, GDPR-K / the UK Children&rsquo;s Code, Google Play Families Policy, and Amazon
+        Appstore children&rsquo;s privacy requirements because Studio Douzain does not collect
+        personal information from children or adults, includes no user accounts, chat, or
+        user-generated sharing, and serves zero third-party advertising.
       </p>
 
-      <h2>6. External Links &amp; Contact</h2>
+      <h2>7. Policy Updates &amp; Contact</h2>
       <p>
-        If we update this Privacy Policy in a future release, we will update the Effective Date at
-        the top of this page. If you have any privacy questions or support requests, please contact
-        us at:
+        Zingorama Trivia Quiz is published by <strong>Andrew Trathen, trading as Studio Douzain</strong>,
+        who is responsible for this app&rsquo;s handling of personal data. If we update this Privacy
+        Policy in a future release, we will update the Effective Date at the top of this page and
+        keep the in-app Privacy screen in sync. If you have any privacy questions or support requests,
+        please contact us at:
       </p>
       <p>
         <strong>Email:</strong> <a href="mailto:Studio.douzain@gmail.com">Studio.douzain@gmail.com</a>
       </p>
 
       <footer>
-        &copy; 2026 Zingorama Trivia Quiz. All rights reserved.
+        &copy; 2026 Studio Douzain &bull; Zingorama Trivia Quiz. All rights reserved.
       </footer>
     </main>
   </body>
