@@ -132,7 +132,7 @@
       <p class="meta">
         <strong>App:</strong> Zingorama Trivia Quiz (<code>com.zingorama.tv</code>) &bull;
         <strong>Developer / Controller:</strong> Studio Douzain &bull;
-        <strong>Effective Date:</strong> December 16, 2026
+        <strong>Effective Date:</strong> December 20, 2026
       </p>
 
       <div class="summary-box">
@@ -175,24 +175,29 @@
       <ul>
         <li><strong>Player names, chosen age groups &amp; lineups:</strong> custom player display names you enter, chosen age groups (<code>6-7</code> through <code>65+</code>), remembered avatar cards (up to 3 recent names per avatar), and your last solo or multiplayer lineups</li>
         <li><strong>Question, puzzle &amp; tiebreaker history and cooldowns:</strong> asked question, puzzle, and tiebreaker IDs, integer ask counts, and recent cooldown buffers so questions do not repeat often and newly unlocked packs play first</li>
-        <li><strong>Personal bests, House Records &amp; match counters:</strong> Solo personal bests, Hot Seat House Records (score, date, holder name, accuracy, and best streak), completed demo match counts, and per-pack match counters</li>
+        <li><strong>Personal bests, House Records &amp; match counters:</strong> Solo personal bests, Hot Seat House Records (score, date, holder name, accuracy, and best streak), completed demo match counts, per-pack match counters, and, on devices with Google Play, a count of finished matches used to decide when to ask for a rating, and whether we have asked</li>
         <li><strong>Studio set, region &amp; preferences:</strong> selected studio set, region preference (<code>Auto</code>, <code>UK</code>, <code>US</code>, or <code>Global</code>), match setup options, Host Voice / Music / SFX channel settings, visual effects tier, <code>Simple</code> vibe, avatar look preferences, and local graphics/crash-recovery guard flags</li>
         <li><strong>Local purchase / entitlement status:</strong> cached owned product IDs stored locally so purchased unlocks work offline in the living room while staying synced with your app store account</li>
       </ul>
 
-      <h2>3. Manage Device Data, Selective Wipe &amp; Backups</h2>
+      <h2>3. Manage Data: Erasing, Auto-Backup &amp; Your Question History File</h2>
       <p>
-        You stay in control of all locally stored game data inside <strong>More Options &rarr;
+        You stay in control of the game data stored on your device inside <strong>More Options &rarr;
         PRIVACY &amp; DATA &rarr; MANAGE DATA</strong>:
       </p>
       <ul>
-        <li><strong>Selective wipe with a 5-second press-and-hold safety lock:</strong> erase any chosen combination of <em>Question History (+ OS Backup)</em>, <em>Best Scores &amp; Pack Runs</em>, <em>Player Names &amp; Ages</em>, or <em>Game &amp; Sound Settings</em>. Releasing before the 5-second hold completes cancels with nothing erased, and store purchases remain safe on your store account.</li>
-        <li><strong>OS-level Scoped Auto-Backup (where supported):</strong> on supported Google Play (Android TV / Google TV) and Amazon Appstore (Fire TV) devices, Android Auto-Backup and device transfer use a strict single-file allow-list covering only the app-private file <code>zingorama_question_history.json</code> (up to 512 KB of anonymous question, puzzle, and tiebreaker IDs, ask counts, and cooldown lists). Player names, best scores, settings, WebView <code>localStorage</code>, and <code>SharedPreferences</code> are all excluded from OS backup. You can switch <strong>OS AUTO-BACKUP</strong> off at any time in <strong>MANAGE DATA</strong>, which clears that backup file and stops mirroring.</li>
-        <li><strong>Optional manual local JSON transfer:</strong> under <strong>TRANSFER HISTORY (FILE)</strong>, you may optionally export or import your seen-question history and cooldowns as a local JSON file (<code>zingorama-history-backup.json</code>) on supported browsers and devices.</li>
+        <li><strong>Erase what you choose:</strong> tick any combination of <em>Question History</em>, <em>Best Scores</em>, <em>Player Names &amp; Ages</em>, or <em>Game &amp; Sound Settings</em>, then hold the button for 5 seconds. Letting go early erases nothing. Erasing <em>Player Names &amp; Ages</em> also takes the names off your best scores and house records; the scores themselves stay unless you erase <em>Best Scores</em> too.</li>
+        <li><strong>What an erase leaves in place:</strong> your purchases, your Auto-backup choice, any question history file you have saved, and a few small technical records that contain no player names, ages or scores (a graphics check, a crash-recovery count, and access data used only by app store reviewers).</li>
+        <li><strong>Auto-backup (on devices that support it):</strong> Android&rsquo;s own backup and device-transfer feature can copy one file, <code>zingorama_question_history.json</code>, to your Google or Amazon account or to a new device. It holds only the codes of questions, puzzles, and tiebreakers you have seen, how often, and which were recent (up to 512 KB). Player names, ages, best scores, settings, and purchase status are never included. Auto-backup is on unless you turn it off in <strong>MANAGE DATA</strong>. Turning it off deletes the backup file on your device and stops new ones being made there. Studio Douzain never receives this backup. Any copy already held by Google or Amazon is managed through your account with them.</li>
+        <li><strong>Question history file (optional):</strong> under <strong>QUESTION HISTORY FILE</strong>, you can save your question history to a file (<code>zingorama-history-backup.json</code>) or load it from one, on devices that support it. Loading a file replaces the question history on that device. The file contains no player names, ages, or scores.</li>
       </ul>
       <p>
-        You can also remove all local data on your device at any time by uninstalling the app or
-        clearing app storage in your TV&rsquo;s system settings.
+        On Android 7 to 9, including some older Fire TV devices, Android first asks whether Zingorama may access your Downloads folder. The game uses this only to save your question history file and to find and load the newest one. It checks file names and dates to find it, and doesn&rsquo;t open your other files. Nothing is sent to us. Erasing data in the game doesn&rsquo;t remove this access.
+      </p>
+      <p>
+        You can also remove the app&rsquo;s stored data at any time by uninstalling the app or clearing
+        its storage in your TV&rsquo;s system settings. A question history file saved to your
+        device&rsquo;s Downloads folder stays there until you delete it.
       </p>
 
       <h2>4. Zero Advertising &amp; Zero Tracking SDKs</h2>
@@ -210,6 +215,7 @@
       </p>
       <ul>
         <li><strong>Google Play / Android TV / Google TV (Google LLC):</strong> uses the Google Play Billing Library to display local store prices, process one-time purchases, and restore purchases. Google Play may receive purchase and billing diagnostic information (such as purchase status and connection diagnostics) under Google&rsquo;s Privacy Policy.</li>
+        <li><strong>Ratings (Google Play version only):</strong> the game may ask once if you would like to rate it. If you choose to, it opens our page in the Google Play app. Anything you do there is handled by Google under its own Privacy Policy, and reviews on Google Play are public. The game doesn&rsquo;t send or receive your rating or review, and doesn&rsquo;t know whether you left one.</li>
         <li><strong>Amazon Appstore / Fire TV (Amazon.com Services LLC):</strong> the Fire TV build contains no Google Play or Google services and handles checkout and receipt restoration through the Amazon Appstore app on your device under Amazon&rsquo;s Privacy Notice.</li>
       </ul>
       <p>
