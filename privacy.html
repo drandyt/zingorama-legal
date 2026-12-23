@@ -132,7 +132,7 @@
       <p class="meta">
         <strong>App:</strong> Zingorama Trivia Quiz (<code>com.zingorama.tv</code>) &bull;
         <strong>Developer / Controller:</strong> Studio Douzain &bull;
-        <strong>Effective Date:</strong> December 20, 2026
+        <strong>Effective Date:</strong> December 23, 2026
       </p>
 
       <div class="summary-box">
@@ -160,7 +160,7 @@
       <p>
         Store builds explicitly opt out of Android WebView usage and crash metrics reporting
         (<code>android.webkit.WebView.MetricsOptOut = true</code>) and include no native TextToSpeech
-        engine (host voice audio is bundled offline inside the app). The base store manifest declares
+        engine (all the game's audio comes from inside the app). The base store manifest declares
         no <code>INTERNET</code> permission: Google Play builds receive only the network permissions
         merged by the Google Play Billing Library for store checkout and restores, while Amazon Fire TV
         builds remove Play Billing and declare no network permissions at all.
@@ -176,7 +176,7 @@
         <li><strong>Player names, chosen age groups &amp; lineups:</strong> custom player display names you enter, chosen age groups (<code>6-7</code> through <code>65+</code>), remembered avatar cards (up to 3 recent names per avatar), and your last solo or multiplayer lineups</li>
         <li><strong>Question, puzzle &amp; tiebreaker history and cooldowns:</strong> asked question, puzzle, and tiebreaker IDs, integer ask counts, and recent cooldown buffers so questions do not repeat often and newly unlocked packs play first</li>
         <li><strong>Personal bests, House Records &amp; match counters:</strong> Solo personal bests, Hot Seat House Records (score, date, holder name, accuracy, and best streak), completed demo match counts, per-pack match counters, and, on devices with Google Play, a count of finished matches used to decide when to ask for a rating, and whether we have asked</li>
-        <li><strong>Studio set, region &amp; preferences:</strong> selected studio set, region preference (<code>Auto</code>, <code>UK</code>, <code>US</code>, or <code>Global</code>), match setup options, Host Voice / Music / SFX channel settings, visual effects tier, <code>Simple</code> vibe, avatar look preferences, and local graphics/crash-recovery guard flags</li>
+        <li><strong>Studio set, region &amp; preferences:</strong> selected studio set, region preference (<code>Auto</code>, <code>UK</code>, <code>US</code>, or <code>Global</code>), match setup options, sound settings, visual effects tier, show style (Fun or Simple, in versions that offer it), avatar look preferences, and local graphics/crash-recovery guard flags</li>
         <li><strong>Local purchase / entitlement status:</strong> cached owned product IDs stored locally so purchased unlocks work offline in the living room while staying synced with your app store account</li>
       </ul>
 
